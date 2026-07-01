@@ -1,0 +1,523 @@
+/* =========================================================
+   NOVO — маркетплейс техники
+   Главная страница · CSS3 (адаптив + эффекты по чек-листу)
+   ========================================================= */
+
+/* ---------- ПЕРЕМЕННЫЕ ---------- */
+:root {
+    --accent: #00853A;            /* основной зелёный */
+    --accent-dark: #00622B;
+    --accent-light: #E6F4EC;
+    --text: #1A1A1A;
+    --text-muted: #6B7280;
+    --bg: #FFFFFF;
+    --bg-soft: #F7F8FA;
+    --line: #E5E7EB;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+    --shadow-md: 0 8px 24px rgba(0,0,0,.10);
+    --shadow-accent: 0 8px 20px rgba(0,133,58,.30);
+    --container: 1240px;
+}
+
+/* ---------- RESET ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+img { display: block; max-width: 100%; height: auto; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, select { font-family: inherit; }
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.visually-hidden {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* ---------- КНОПКИ ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+/* Эффект: ГРАДИЕНТ на кнопке (чек-лист #4) */
+.btn--accent {
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    box-shadow: var(--shadow-accent);
+}
+/* Эффект: HOVER + ТРАНСФОРМАЦИЯ (чек-лист #1, #7) */
+.btn--accent:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(0,133,58,.45);
+}
+.btn--white {
+    background: #fff;
+    color: var(--accent);
+}
+.btn--white:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(8px);          /* Эффект: ФИЛЬТР (#5) на хедере */
+    border-bottom: 1px solid var(--line);
+}
+.header__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 76px;
+}
+.header__logo img { transition: transform .3s ease; }
+.header__logo:hover img { transform: scale(1.05); }   /* HOVER #2 */
+
+.header__nav { display: flex; align-items: center; gap: 28px; }
+.header__lang { display: flex; gap: 12px; font-size: 14px; }
+.header__lang a { color: var(--text-muted); transition: color .2s; }
+.header__lang a.is-active,
+.header__lang a:hover { color: var(--accent); font-weight: 600; }   /* HOVER ссылок #1 */
+
+.header__menu { display: flex; gap: 22px; font-size: 15px; }
+/* Оформление ссылок меню (чек-лист #2) */
+.header__menu a {
+    position: relative;
+    padding: 6px 0;
+    color: var(--text);
+}
+.header__menu a::after {                 /* декоративное подчёркивание (#9) */
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width .3s ease;
+}
+.header__menu a:hover::after { width: 100%; }
+
+.header__search {
+    flex: 1;
+    max-width: 340px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 6px 6px 18px;
+    background: var(--bg-soft);
+    transition: box-shadow .25s, border-color .25s;
+}
+.header__search:focus-within {              /* тень + цвет границы при фокусе */
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,133,58,.12);   /* ТЕНЬ #3 (кольцо фокуса) */
+}
+.header__search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+}
+.header__search button {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: grid; place-items: center;
+    transition: background .2s, transform .2s;
+}
+.header__search button:hover { background: var(--accent-dark); transform: rotate(90deg); } /* HOVER + ТРАНСФ */
+
+.header__actions { display: flex; align-items: center; gap: 18px; margin-left: auto; }
+.header__profile {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px;
+    transition: color .2s;
+}
+.header__profile:hover { color: var(--accent); }
+
+.header__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+}
+.header__burger span {
+    width: 24px; height: 3px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform .3s, opacity .3s;
+}
+.header__burger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.header__burger.is-open span:nth-child(2) { opacity: 0; }
+.header__burger.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* =========================================================
+   FILTERS
+   ========================================================= */
+.filters { background: var(--bg-soft); padding: 24px 0; }
+.filters__cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.filters__cats a {
+    padding: 8px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    background: #fff;
+    transition: all .25s ease;
+}
+.filters__cats a:hover,
+.filters__cats a.is-active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: var(--shadow-accent);
+    transform: translateY(-2px);          /* HOVER + ТРАНСФ */
+}
+
+/* Стилизация формы (чек-лист #6) */
+.filters__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    background: #fff;
+    padding: 18px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);          /* ТЕНЬ #3 */
+}
+.filters__group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 140px; }
+.filters__group label { font-size: 12px; color: var(--text-muted); }
+.filters__group input,
+.filters__group select {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    background: var(--bg-soft);
+    transition: border-color .2s, box-shadow .2s;
+}
+.filters__group input:focus,
+.filters__group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,133,58,.12);
+}
+.filters__submit { flex: 0 0 auto; }
+
+/* =========================================================
+   ОБЩИЕ СЕКЦИИ
+   ========================================================= */
+.section { padding: 48px 0; }
+.section__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+.section__title { font-size: 28px; font-weight: 700; }
+.section__title--center { text-align: center; }
+.section__all {
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 600;
+    transition: transform .2s;
+}
+.section__all:hover { transform: translateX(4px); }   /* HOVER */
+
+/* ---------- СЕТКА ---------- */
+.grid { display: grid; gap: 24px; }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+/* =========================================================
+   КАРТОЧКА ТОВАРА
+   ========================================================= */
+.card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.card:hover {
+    transform: translateY(-6px);                 /* ТРАНСФОРМАЦИЯ #7 */
+    box-shadow: var(--shadow-md);                /* ТЕНЬ #3 */
+    border-color: transparent;
+}
+.card__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-soft);
+}
+.card__media img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease, filter .5s ease;
+}
+.card:hover .card__media img {
+    transform: scale(1.08);                       /* ТРАНСФОРМАЦИЯ на фото */
+    filter: brightness(1.05) saturate(1.1);       /* ФИЛЬТР #5 */
+}
+.card__badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: linear-gradient(135deg,#FFB800,#FF8A00);  /* ГРАДИЕНТ #4 */
+    color: #fff;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(255,138,0,.4);
+}
+.card__fav {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,.9);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    transition: transform .25s, background .25s;
+}
+.card__fav:hover { transform: scale(1.2); background: #fff; }
+.card__fav:hover img { filter: invert(35%) sepia(80%) saturate(2000%) hue-rotate(120deg); } /* ФИЛЬТР на иконке */
+
+.card__body { padding: 16px; }
+.card__title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.card__title a { transition: color .2s; }
+.card__title a:hover { color: var(--accent); }
+.card__param { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+.card__price { font-size: 18px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.card__city { font-size: 13px; color: var(--text-muted); }
+
+/* =========================================================
+   SELLERS
+   ========================================================= */
+.sellers { background: var(--bg-soft); text-align: center; }
+.sellers__lead { color: var(--text-muted); margin: 8px 0 32px; }
+.sellers__logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 48px;
+}
+.sellers__logo {
+    width: 160px; height: 70px;
+    display: grid; place-items: center;
+    filter: grayscale(100%);                /* ФИЛЬТР #5 — grayscale */
+    opacity: .7;
+    transition: filter .35s, opacity .35s, transform .35s;
+}
+.sellers__logo:hover {
+    filter: grayscale(0);                   /* при наведении — цвет */
+    opacity: 1;
+    transform: scale(1.08);                 /* ТРАНСФ */
+}
+
+/* =========================================================
+   RECENT (карусель-обёртка со стрелками)
+   ========================================================= */
+.recent__wrap { position: relative; }
+.recent__track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.recent__arrow {
+    position: absolute;
+    top: 38%;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: var(--shadow-md);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--accent);
+    display: grid; place-items: center;
+    z-index: 5;
+    transition: transform .25s, background .25s, color .25s;
+}
+.recent__arrow:hover { background: var(--accent); color: #fff; transform: scale(1.1); }
+.recent__arrow--prev { left: -22px; }
+.recent__arrow--next { right: -22px; }
+
+/* =========================================================
+   CTA (градиентный блок)
+   ========================================================= */
+.cta {
+    background: linear-gradient(120deg, var(--accent) 0%, var(--accent-dark) 60%, #00451F 100%); /* ГРАДИЕНТ #4 */
+    color: #fff;
+    padding: 56px 0;
+    position: relative;
+    overflow: hidden;
+}
+/* Декоративные круги (чек-лист #9 — декоративные элементы) */
+.cta::before, .cta::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    animation: float 6s ease-in-out infinite;        /* АНИМАЦИЯ #8 */
+}
+.cta::before { width: 220px; height: 220px; top: -80px; right: 8%; }
+.cta::after  { width: 140px; height: 140px; bottom: -60px; left: 12%; animation-delay: 1.5s; }
+.cta__inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap; position: relative; z-index: 2;
+}
+.cta__text h2 { font-size: 30px; margin-bottom: 8px; }
+.cta__text p { opacity: .9; }
+
+/* Ключевые кадра анимации (чек-лист #8) */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer { background: #111827; color: #D1D5DB; padding-top: 56px; }
+.footer__inner {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr 1.2fr;
+    gap: 32px;
+    padding-bottom: 40px;
+}
+.footer__col--logo img { margin-bottom: 14px; }
+.footer__col--logo p { font-size: 14px; max-width: 240px; margin-bottom: 18px; }
+.footer__social { display: flex; gap: 12px; }
+.footer__social a {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    display: grid; place-items: center;
+    transition: background .25s, transform .25s;
+}
+.footer__social a:hover { background: var(--accent); transform: translateY(-4px); }   /* HOVER */
+.footer__col h3 { color: #fff; font-size: 16px; margin-bottom: 16px; }
+.footer__col ul li { margin-bottom: 10px; }
+.footer__col ul a { font-size: 14px; transition: color .2s, padding-left .2s; }
+.footer__col ul a:hover { color: var(--accent); padding-left: 6px; }    /* HOVER + сдвиг */
+.footer__contact { font-size: 15px; margin-bottom: 8px; color: #fff; }
+.footer__bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: 20px 0;
+    font-size: 13px;
+    text-align: center;
+    color: #9CA3AF;
+}
+
+/* =========================================================
+   АДАПТИВ — ПЛАНШЕТ (<=1023px)
+   ========================================================= */
+@media (max-width: 1023px) {
+    .container { padding: 0 20px; }
+
+    /* гамбургер появляется */
+    .header__burger { display: flex; }
+    .header__nav {
+        position: fixed;
+        top: 76px; left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        background: #fff;
+        padding: 24px;
+        box-shadow: var(--shadow-md);
+        transform: translateY(-150%);
+        transition: transform .35s ease;
+    }
+    .header__nav.is-open { transform: translateY(0); }
+    .header__menu { flex-direction: column; gap: 14px; }
+
+    /* сетки 3 колонки */
+    .grid--4,
+    .recent__track { grid-template-columns: repeat(3, 1fr); }
+
+    .sellers__logos { gap: 32px; }
+
+    /* футер 2 ряда */
+    .footer__inner { grid-template-columns: 1fr 1fr 1fr; }
+    .footer__col--logo { grid-column: 1 / -1; }
+}
+
+/* =========================================================
+   АДАПТИВ — МОБАЙЛ (<=768px)
+   ========================================================= */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+
+    .section { padding: 36px 0; }
+    .section__title { font-size: 22px; }
+
+    /* прячем лишнее в шапке, оставляем лого + бургер + профиль */
+    .header__actions .btn { display: none; }
+    .header__profile span { display: none; }
+    .header__search { max-width: none; }
+
+    /* фильтры — одна колонка */
+    .filters__form { flex-direction: column; align-items: stretch; }
+    .filters__group { min-width: 0; }
+    .filters__submit { width: 100%; }
+
+    /* карточки 1 колонка */
+    .grid--4,
+    .recent__track { grid-template-columns: 1fr; }
+
+    /* стрелки карусели становятся по бокам */
+    .recent__arrow--prev { left: 8px; }
+    .recent__arrow--next { right: 8px; }
+
+    /* CTA в столбик */
+    .cta__inner { flex-direction: column; text-align: center; }
+    .cta__text h2 { font-size: 24px; }
+
+    /* футер в один столбец */
+    .footer__inner { grid-template-columns: 1fr; gap: 28px; }
+    .footer__col--logo { text-align: left; }
+}
+
+/* =========================================================
+   АДАПТИВ — МАЛЫЙ МОБАЙЛ (<480px)
+   ========================================================= */
+@media (max-width: 480px) {
+    .container { padding: 0 16px; }
+    .header__inner { gap: 12px; min-height: 64px; }
+    .section__title { font-size: 20px; }
+    .card__price { font-size: 16px; }
+    .btn { padding: 10px 18px; font-size: 14px; }
+}
+
+/* ---------- Уважение к настройкам доступности ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}

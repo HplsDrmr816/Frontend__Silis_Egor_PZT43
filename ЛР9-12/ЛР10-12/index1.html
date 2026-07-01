@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 1</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script>
+        // Функция выводит текущую дату в формате "месяц-год" в диалоговое окно
+        function showDate() {
+            var d = new Date();
+            var month = d.getMonth() + 1;   // getMonth() возвращает 0-11, поэтому +1
+            var year  = d.getFullYear();
+
+            // Приводим месяц к двузначному виду (например, 06-2026)
+            if (month < 10) {
+                month = "0" + month;
+            }
+
+            alert(month + "-" + year);
+        }
+    </script>
+</head>
+<body>
+    <h1>Задание 1</h1>
+    <p class="task">Вывести в диалоговое окно текущую дату в формате <b>месяц-год</b> </p>
+
+    <button class="btn" onclick="showDate()">click</button>
+
+    <p class="back"><a href="index.html">Назад</a></p>
+</body>
+</html>

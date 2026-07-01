@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР7: Адаптивная модульная сетка</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>ЛР7: Адаптивная модульная сетка</h1>
+ 
+    <div class="grid-container">
+ 
+        <div class="block header">
+            <div class="logo">GRID.LAB</div>
+            <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+            <label for="burger-toggle" class="burger-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+            <nav class="nav-menu">
+                <a href="#">Главная</a>
+                <a href="#">Каталог</a>
+                <a href="#">О нас</a>
+                <a href="#">Контакты</a>
+            </nav>
+        </div>
+ 
+        <div class="block r2-b1 image-only-block"></div>
+        
+        <div class="block r2-b2 text-only-block">
+            <p>Модульные сетки CSS Grid позволяют создавать гибкие интерфейсы, которые идеально адаптируются под любые разрешения экранов от мобильных телефонов до больших мониторов.</p>
+        </div>
+        
+        <div class="block r2-b3">Блок 3</div>
+        <div class="block r2-b4">Блок 4</div>
+ 
+        <div class="block r3-b1">Блок 1 (Ряд 3)</div>
+        <div class="block r3-b2">Блок 2 (Ряд 3)</div>
+ 
+        <div class="block r4-b1 nested-lr8-container">
+            <div class="lr8-card">
+                <div class="lr8-box lr8-img-box">
+                    <img src="img/image1.png" alt="Полусапожки">
+                </div>
+                <div class="lr8-box lr8-title-box">
+                    <h2>Полусапожки Jenny</h2>
+                </div>
+                <div class="lr8-box lr8-desc-box">
+                    <p>Мягкая натуральная кожа с декоративным эффектом «пэчворк».</p>
+                </div>
+                <div class="lr8-box lr8-table-box">
+                    <table class="lr8-info-table">
+                        <tr><td>Артикул:</td><td>340-991</td></tr>
+                        <tr><td>Размеры:</td><td>4,5 — 8</td></tr>
+                        <tr><td>Полнота:</td><td>G (средняя)</td></tr>
+                        <tr><td>Материал:</td><td>Нат. кожа</td></tr>
+                    </table>
+                </div>
+                <div class="lr8-box lr8-price-box">
+                    <div class="old-price">6990 руб.</div>
+                    <div class="new-price">5490 руб.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="block r4-b2">Блок 2 (Ряд 4)</div>
+        <div class="block r4-b3">Блок 3 (Ряд 4)</div>
+ 
+        <div class="block footer">FOOTER &copy; 2026</div>
+ 
+    </div>
+</body>
+</html>

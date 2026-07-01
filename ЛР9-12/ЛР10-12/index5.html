@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 5</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Задание 5</h1>
+    <p class="task">
+       s1 — фамилия, s2 — адрес. Определить длину s1, сцепить s1 и s2,
+       перевести s2 в верхний регистр. Любой способ внедрения скрипта.
+    </p>
+
+    <div id="out" class="string-result"></div>
+
+    <script>
+        var s1 = "Силис";                 // Фамилия
+        var s2 = "ул. Понемуньская 16, д. 2";        // Адрес
+
+        var lenS1   = s1.length;            // длина s1
+        var concat  = s1 + " " + s2;        // сцепление s1 и s2
+        var upperS2 = s2.toUpperCase();     // s2 в верхний регистр
+
+        document.getElementById("out").innerHTML =
+            "<p><b>s1:</b> " + s1 + "</p>" +
+            "<p><b>s2:</b> " + s2 + "</p>" +
+            "<p><b>Длина s1:</b> " + lenS1 + "</p>" +
+            "<p><b>Сцепление s1 и s2:</b> " + concat + "</p>" +
+            "<p><b>s2 в верхнем регистре:</b> " + upperS2 + "</p>";
+    </script>
+</body>
+</html>

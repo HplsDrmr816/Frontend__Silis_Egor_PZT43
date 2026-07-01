@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVO — маркетплейс техники</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+    <div class="header__inner container">
+
+        <button class="header__burger" id="burgerBtn" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+
+        <a href="#" class="header__logo">
+            <img src="img/logo.svg" alt="NOVO" width="120" height="36">
+        </a>
+
+        <nav class="header__nav" id="mainNav">
+            <ul class="header__lang">
+                <li><a href="#" class="is-active">Русский</a></li>
+                <li><a href="#">English</a></li>
+            </ul>
+            <ul class="header__menu">
+                <li><a href="#">Транспорт</a></li>
+                <li><a href="#">Сельхоз</a></li>
+                <li><a href="#">Строительство</a></li>
+                <li><a href="#">Погрузчики</a></li>
+                <li><a href="#">Запчасти</a></li>
+            </ul>
+        </nav>
+
+        <form class="header__search" role="search">
+            <input type="search" placeholder="Поиск по сайту" aria-label="Поиск">
+            <button type="submit" aria-label="Найти">
+                <img src="img/icons/search.svg" alt="" width="20" height="20">
+            </button>
+        </form>
+
+        <div class="header__actions">
+            <a href="#" class="header__profile">
+                <img src="img/icons/user.svg" alt="" width="22" height="22">
+                <span>Мой профиль</span>
+            </a>
+            <a href="#" class="btn btn--accent">Стать продавцом</a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ===================== FILTERS ===================== -->
+<section class="filters section" aria-label="Фильтры поиска">
+    <div class="container">
+        <h2 class="visually-hidden">Подбор техники</h2>
+
+        <ul class="filters__cats">
+            <li><a href="#" class="is-active">Транспорт</a></li>
+            <li><a href="#">Сельхозтехника</a></li>
+            <li><a href="#">Строительство</a></li>
+            <li><a href="#">Погрузчики</a></li>
+            <li><a href="#">Прицепы</a></li>
+        </ul>
+
+        <form class="filters__form">
+            <div class="filters__group">
+                <label>Категория</label>
+                <select>
+                    <option>Все категории</option>
+                    <option>Грузовики</option>
+                    <option>Тракторы</option>
+                </select>
+            </div>
+            <div class="filters__group">
+                <label>Цена от</label>
+                <input type="number" placeholder="0">
+            </div>
+            <div class="filters__group">
+                <label>Цена до</label>
+                <input type="number" placeholder="∞">
+            </div>
+            <div class="filters__group">
+                <label>Регион</label>
+                <select>
+                    <option>Любой</option>
+                    <option>Москва</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn--accent filters__submit">Поиск</button>
+        </form>
+    </div>
+</section>
+
+<!-- ===================== TOP ADS ===================== -->
+<section class="section top">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="section__title">Топ объявления</h2>
+            <a href="#" class="section__all">Смотреть все</a>
+        </div>
+
+        <div class="grid grid--4">
+            <!-- card -->
+            <article class="card">
+                <div class="card__media">
+                    <img src="img/products/product-1.jpg" alt="Грузовик" loading="lazy">
+                    <span class="card__badge">ТОП</span>
+                    <button class="card__fav" aria-label="В избранное">
+                        <img src="img/icons/heart.svg" alt="" width="20" height="20">
+                    </button>
+                </div>
+                <div class="card__body">
+                    <h3 class="card__title"><a href="#">Volvo FH16 750</a></h3>
+                    <p class="card__param">2019 · 480 000 км</p>
+                    <p class="card__price">8 900 000 ₽</p>
+                    <p class="card__city">Москва</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__media">
+                    <img src="img/products/product-2.jpg" alt="Трактор" loading="lazy">
+                    <span class="card__badge">ТОП</span>
+                    <button class="card__fav" aria-label="В избранное">
+                        <img src="img/icons/heart.svg" alt="" width="20" height="20">
+                    </button>
+                </div>
+                <div class="card__body">
+                    <h3 class="card__title"><a href="#">John Deere 8R</a></h3>
+                    <p class="card__param">2021 · 2 100 моточасов</p>
+                    <p class="card__price">12 500 000 ₽</p>
+                    <p class="card__city">Краснодар</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__media">
+                    <img src="img/products/product-3.jpg" alt="Экскаватор" loading="lazy">
+                    <span class="card__badge">ТОП</span>
+                    <button class="card__fav" aria-label="В избранное">
+                        <img src="img/icons/heart.svg" alt="" width="20" height="20">
+                    </button>
+                </div>
+                <div class="card__body">
+                    <h3 class="card__title"><a href="#">CAT 320 Excavator</a></h3>
+                    <p class="card__param">2018 · 6 500 моточасов</p>
+                    <p class="card__price">6 700 000 ₽</p>
+                    <p class="card__city">Екатеринбург</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__media">
+                    <img src="img/products/product-4.jpg" alt="Погрузчик" loading="lazy">
+                    <span class="card__badge">ТОП</span>
+                    <button class="card__fav" aria-label="В избранное">
+                        <img src="img/icons/heart.svg" alt="" width="20" height="20">
+                    </button>
+                </div>
+                <div class="card__body">
+                    <h3 class="card__title"><a href="#">JCB 3CX Backhoe</a></h3>
+                    <p class="card__param">2020 · 3 100 моточасов</p>
+                    <p class="card__price">5 400 000 ₽</p>
+                    <p class="card__city">Новосибирск</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__media">
+                    <img src="img/products/product-5.jpg" alt="Грузовик" loading="lazy">
+                    <span class="card__badge">ТОП</span>
+                    <button class="card__fav" aria-label="В избранное">
+                        <img src="img/icons/heart.svg" alt="" width="20" height="20">
+                    </button>
+                </div>
+                <div class="card__body">
+                    <h3 class="card__title"><a href="#">Scania R 500</a></h3>
+                    <p class="card__param">2017 · 720 000 км</p>
+                    <p class="card__price">4 800 000 ₽</p>
+                    <p class="card__city">Санкт-Петербург</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__media">
+                    <img src="img/products/product-6.jpg" alt="Комбайн" loading="lazy">
+                    <span class="card__badge">ТОП</span>
+                    <button class="card__fav" aria-label="В избранное">
+                        <img src="img/icons/heart.svg" alt="" width="20" height="20">
+                    </button>
+                </div>
+                <div class="card__body">
+                    <h3 class="card__title"><a href="#">CLAAS Lexion 770</a></h3>
+                    <p class="card__param">2016 · 1 800 моточасов</p>
+                    <p class="card__price">9 200 000 ₽</p>
+                    <p class="card__city">Воронеж</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__media">
+                    <img src="img/products/product-7.jpg" alt="Бульдозер" loading="lazy">
+                    <span class="card__badge">ТОП</span>
+                    <button class="card__fav" aria-label="В избранное">
+                        <img src="img/icons/heart.svg" alt="" width="20" height="20">
+                    </button>
+                </div>
+                <div class="card__body">
+                    <h3 class="card__title"><a href="#">Komatsu D65PX</a></h3>
+                    <p class="card__param">2019 · 4 200 моточасов</p>
+                    <p class="card__price">7 100 000 ₽</p>
+                    <p class="card__city">Казань</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card__media">
+                    <img src="img/products/product-8.jpg" alt="Прицеп" loading="lazy">
+                    <span class="card__badge">ТОП</span>
+                    <button class="card__fav" aria-label="В избранное">
+                        <img src="img/icons/heart.svg" alt="" width="20" height="20">
+                    </button>
+                </div>
+                <div class="card__body">
+                    <h3 class="card__title"><a href="#">Schmitz S.KO</a></h3>
+                    <p class="card__param">2021 · 95 000 км</p>
+                    <p class="card__price">2 300 000 ₽</p>
+                    <p class="card__city">Ростов-на-Дону</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SELLERS ===================== -->
+<section class="section sellers">
+    <div class="container">
+        <h2 class="section__title section__title--center">Наши продавцы</h2>
+        <p class="sellers__lead">Проверенные дилеры и поставщики техники</p>
+
+        <div class="sellers__logos">
+            <div class="sellers__logo"><img src="img/sellers/seller-1.png" alt="ATS Sweden"></div>
+            <div class="sellers__logo"><img src="img/sellers/seller-2.png" alt="Kleyn Vans"></div>
+            <div class="sellers__logo"><img src="img/sellers/seller-3.png" alt="Dingemans"></div>
+            <div class="sellers__logo"><img src="img/sellers/seller-4.png" alt="Scania Group"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== RECENT ===================== -->
+<section class="section recent">
+    <div class="container">
+        <div class="section__head">
+            <h2 class="section__title">Недавно просмотренные</h2>
+        </div>
+
+        <div class="recent__wrap">
+            <button class="recent__arrow recent__arrow--prev" aria-label="Назад">&#8249;</button>
+            <div class="grid grid--4 recent__track">
+                <article class="card">
+                    <div class="card__media">
+                        <img src="img/products/product-9.jpg" alt="Грузовик" loading="lazy">
+                    </div>
+                    <div class="card__body">
+                        <h3 class="card__title"><a href="#">MAN TGX 640</a></h3>
+                        <p class="card__price">7 600 000 ₽</p>
+                        <p class="card__city">Москва</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card__media">
+                        <img src="img/products/product-10.jpg" alt="Трактор" loading="lazy">
+                    </div>
+                    <div class="card__body">
+                        <h3 class="card__title"><a href="#">New Holland T7</a></h3>
+                        <p class="card__price">6 900 000 ₽</p>
+                        <p class="card__city">Краснодар</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card__media">
+                        <img src="img/products/product-11.jpg" alt="Экскаватор" loading="lazy">
+                    </div>
+                    <div class="card__body">
+                        <h3 class="card__title"><a href="#">Hitachi ZX 350</a></h3>
+                        <p class="card__price">8 100 000 ₽</p>
+                        <p class="card__city">Уфа</p>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="card__media">
+                        <img src="img/products/product-12.jpg" alt="Погрузчик" loading="lazy">
+                    </div>
+                    <div class="card__body">
+                        <h3 class="card__title"><a href="#"> Volvo L120H</a></h3>
+                        <p class="card__price">11 200 000 ₽</p>
+                        <p class="card__city">Челябинск</p>
+                    </div>
+                </article>
+            </div>
+            <button class="recent__arrow recent__arrow--next" aria-label="Вперёд">&#8250;</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta">
+    <div class="container cta__inner">
+        <div class="cta__text">
+            <h2>Начните продавать технику уже сегодня</h2>
+            <p>Размещайте объявления и находите покупателей по всей стране</p>
+        </div>
+        <a href="#" class="btn btn--white">Стать продавцом</a>
+    </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="container footer__inner">
+        <div class="footer__col footer__col--logo">
+            <img src="img/logo-white.svg" alt="NOVO" width="140" height="42">
+            <p>Маркетплейс техники и спецоборудования</p>
+            <div class="footer__social">
+                <a href="#" aria-label="Telegram"><img src="img/icons/tg.svg" alt="" width="24" height="24"></a>
+                <a href="#" aria-label="VK"><img src="img/icons/vk.svg" alt="" width="24" height="24"></a>
+                <a href="#" aria-label="YouTube"><img src="img/icons/yt.svg" alt="" width="24" height="24"></a>
+            </div>
+        </div>
+
+        <div class="footer__col">
+            <h3>Каталог</h3>
+            <ul>
+                <li><a href="#">Транспорт</a></li>
+                <li><a href="#">Сельхозтехника</a></li>
+                <li><a href="#">Строительство</a></li>
+                <li><a href="#">Погрузчики</a></li>
+            </ul>
+        </div>
+
+        <div class="footer__col">
+            <h3>Компания</h3>
+            <ul>
+                <li><a href="#">О нас</a></li>
+                <li><a href="#">Контакты</a></li>
+                <li><a href="#">Вакансии</a></li>
+                <li><a href="#">Пресса</a></li>
+            </ul>
+        </div>
+
+        <div class="footer__col">
+            <h3>Поддержка</h3>
+            <ul>
+                <li><a href="#">Помощь</a></li>
+                <li><a href="#">Доставка</a></li>
+                <li><a href="#">Оплата</a></li>
+                <li><a href="#">Гарантия</a></li>
+            </ul>
+        </div>
+
+        <div class="footer__col">
+            <h3>Связь</h3>
+            <p class="footer__contact">8 800 000-00-00</p>
+            <p class="footer__contact">info@novo.ru</p>
+            <a href="#" class="btn btn--accent">Обратная связь</a>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <div class="container">
+            <p>© 2026 NOVO. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

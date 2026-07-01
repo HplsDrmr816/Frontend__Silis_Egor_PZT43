@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Man's Sky — Исследование Вселенной</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        main {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        #about {
+            line-height: 1.8;
+        }
+        /* Демонстрация приоритета: этот цвет перебьет внешний CSS */
+        footer p {
+            color: #8b949e;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 style="text-transform: uppercase; letter-spacing: 4px; text-shadow: 0 0 10px #00d4ff;">No Man's Sky</h1>
+    <p><strong>Исследование космоса</strong>, <em>выживание</em> и &infin; планеты.</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#about">О игре</a></li>
+        <li><a href="#features">Особенности</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#media">Аудио и видео</a></li>
+        <li><a href="#table">Данные</a></li>
+        <li><a href="#form">Связь</a></li>
+    </ul>
+</nav>
+
+<main>
+    <section id="about">
+        <h2>О игре</h2>
+        <p>
+            <span class="highlight-text">No Man's Sky</span> — это научно-фантастическая игра в жанре «песочница».
+        </p>
+        <p>Ссылки для связи: 
+            <a href="https://www.nomanssky.com" target="_blank" data-type="external">Сайт</a> | 
+            <a href="https://store.steampowered.com" target="_blank" data-type="external">Steam</a>
+        </p>
+    </section>
+
+    <section id="features">
+        <h2>Основные особенности</h2>
+        
+        <div class="lists-container">
+            <h3>Технологии</h3>
+            <ul class="custom-marker">
+                <li>Гипердвигатель</li>
+                <li>Мультитул</li>
+            </ul>
+
+            <h3>Приоритеты</h3>
+            <ol>
+                <li>Выживание</li>
+                <li>Торговля</li>
+            </ol>
+
+            <h3>Термины</h3>
+            <dl>
+                <dt>Сентинлы</dt>
+                <dd>Роботы-хранители порядка на планетах.</dd>
+            </dl>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Галерея</h2>
+        <div class="image-grid">
+            <figure>
+                <img src="img/view.jpg" alt="Пейзаж" class="rounded-img">
+                <figcaption>Процедурный ландшафт &copy;</figcaption>
+            </figure>
+            <figure>
+                <img src="img/ship.jpg" alt="Корабль" class="rounded-img animated-ship">
+                <figcaption>Звездолет класса S</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <section id="media">
+        <h2>Аудио и видео</h2>
+        <h3>Саундтрек</h3>
+        <audio controls>
+            <source src="aud/AtlasStation.mp3" type="audio/mpeg">
+        </audio>
+
+        <h3>Геймплей</h3>
+        <video controls width="400">
+            <source src="vid/Gameplay.mp4" type="video/mp4">
+        </video>
+
+        <h3>Трейлер (YouTube)</h3>
+        <iframe width="560" height="315" 
+            src="https://www.youtube.com/embed/SsX2hK6yBPU" 
+            title="NMS Trailer" frameborder="0" allowfullscreen>
+        </iframe> 
+    </section>
+
+    <section id="table">
+        <h2>Таблица данных (с объединением ячеек)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Класс</th>
+                    <th>Тип</th>
+                    <th>Бонус</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2">Боевой</td> <td>Истребитель</td>
+                    <td>Урон +50%</td>
+                </tr>
+                <tr>
+                    <td>Тяжелый</td>
+                    <td>Щиты +30%</td>
+                </tr>
+                <tr>
+                    <td colspan="2">Грузовой корабль</td> <td>Инвентарь</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="form">
+        <h2>Форма исследователя</h2>
+        <form action="#" method="post">
+            <fieldset>
+                <legend>Личные данные</legend>
+                <div class="form-row">
+                    <label for="name">Позывной:</label>
+                    <input type="text" id="name" name="name" placeholder="Введите имя...">
+                </div>
+
+                <div class="form-row">
+                    <label for="platform">Платформа:</label>
+                    <select id="platform" name="platform">
+                        <option value="pc">PC</option>
+                        <option value="ps">PlayStation</option>
+                    </select>
+                </div>
+
+                <div class="form-row-radio">
+                    <label>Тип миссии:</label>
+                    <input type="radio" id="exp" name="m" value="1"><label for="exp">Исследование</label>
+                    <input type="radio" id="trade" name="m" value="2"><label for="trade">Торговля</label>
+                </div>
+
+                <input type="submit" value="Отправить в Атлас" class="submit-btn">
+            </fieldset>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Космический портал &trade;. Все права защищены &reg;.</p>
+</footer>
+
+</body>
+</html>

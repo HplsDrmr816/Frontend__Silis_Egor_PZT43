@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 3</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Задание 3</h1>
+    <p class="task">Дан массив из 6 целых элементов. Найти среднее арифметическое его элементов
+       и заменить им все положительные элементы. Вывести исходный и изменённый массивы.
+
+    <div id="result" class="array-result"></div>
+
+    <script>
+        // Исходный массив из 6 целых элементов
+        var arr = [4, -3, 8, 0, -5, 12];
+        var original = arr.slice();   // копия исходного массива для вывода
+        var sum = 0;
+        var avg;
+
+        // Считаем среднее арифметическое
+        for (var i = 0; i < arr.length; i++) {
+            sum += arr[i];
+        }
+        avg = sum / arr.length;
+
+        // Заменяем все ПОЛОЖИТЕЛЬНЫЕ элементы средним арифметическим
+        for (var j = 0; j < arr.length; j++) {
+            if (arr[j] > 0) {
+                arr[j] = avg;
+            }
+        }
+
+        // Вывод исходного и изменённого массивов
+        document.getElementById("result").innerHTML =
+            "<p><b>Исходный массив:</b> " + original.join(", ") + "</p>" +
+            "<p><b>Среднее арифметическое:</b> " + avg + "</p>" +
+            "<p><b>Изменённый массив:</b> " + arr.join(", ") + "</p>";
+    </script>
+</body>
+</html>

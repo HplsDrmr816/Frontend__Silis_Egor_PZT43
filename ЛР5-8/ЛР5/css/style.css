@@ -1,0 +1,91 @@
+/* --- Сброс --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ===== ОСНОВНОЙ КОНТЕЙНЕР СЕТКИ ===== */
+.grid-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* расстояние между рядами */
+}
+
+/* ===== Общие стили для всех блоков ===== */
+.block {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 4px;
+    min-height: 80px;
+}
+
+/* ===== Ряд 1: Header — на всю ширину ===== */
+.row {
+    display: flex;
+    gap: 15px; /* расстояние между колонками */
+}
+
+.header {
+    flex: 1 1 100%; /* занимает всю ширину */
+    background: #2c3e50;
+    color: white;
+    font-size: 20px;
+    padding: 30px 20px;
+}
+
+/* ===== Ряд 2: 4 равных блока (по 1 колонке) ===== */
+.row-2 .block {
+    flex: 1 1 0%; /* равные доли — по 25% каждый */
+}
+
+.row-2 .block:nth-child(1) { background: #e74c3c; color: white; }
+.row-2 .block:nth-child(2) { background: #e67e22; color: white; }
+.row-2 .block:nth-child(3) { background: #f1c40f; }
+.row-2 .block:nth-child(4) { background: #2ecc71; color: white; }
+
+/* ===== Ряд 3: 2 блока по 2 колонки ===== */
+.row-3 .block {
+    flex: 1 1 0%; /* равные доли — по 50% каждый */
+}
+
+.row-3 .block:nth-child(1) { background: #3498db; color: white; }
+.row-3 .block:nth-child(2) { background: #9b59b6; color: white; }
+
+/* ===== Ряд 4: 3 блока (2+1+1 или 1+2+1) ===== */
+.row-4 .block {
+    flex: 1 1 0%; /* равные доли — по ~33% каждый */
+}
+
+.row-4 .block:nth-child(1) { background: #1abc9c; color: white; }
+.row-4 .block:nth-child(2) { background: #34495e; color: white; }
+.row-4 .block:nth-child(3) { background: #e74c3c; color: white; }
+
+/* ===== Ряд 5: Footer — на всю ширину ===== */
+.footer {
+    flex: 1 1 100%;
+    background: #2c3e50;
+    color: white;
+    font-size: 20px;
+    padding: 30px 20px;
+}

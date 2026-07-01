@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 2</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>Задание 2</h1>
+    <p class="task">Вывести на экран «Фамилия Имя» в ряд <b>N</b> раз, где <b>N = 74</b> (номер варианта)</p>
+
+    <div id="output" class="for-output"></div>
+
+    <script>
+        var N = 74;                          // номер варианта
+        var name = "Силис Егор";            // Фамилия Имя
+        var html = "";
+
+        for (var i = 1; i <= N; i++) {
+            html += name + " ";
+        }
+
+        document.getElementById("output").innerHTML = html;
+    </script>
+</body>
+</html>

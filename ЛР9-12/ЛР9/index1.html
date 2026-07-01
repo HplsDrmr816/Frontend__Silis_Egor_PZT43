@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР9: Операторы и внедрение JS</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; padding: 30px; color: #333; text-align: center; }
+        .box { background: white; padding: 20px; max-width: 600px; margin: 20px auto; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { background: #3498db; color: white; border: none; padding: 10px 20px; margin: 10px; border-radius: 4px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        button:hover { background: #2980b9; }
+        a { color: #e74c3c; font-weight: bold; text-decoration: none; display: inline-block; margin-top: 15px; }
+        
+        /* Стили для имитации красивого вывода результатов на экран */
+        .console-output {
+            background: #272822;
+            color: #f8f8f2;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-align: left;
+            font-size: 13px;
+            white-space: pre-line; /* Чтобы сохранялись переносы строк \n */
+            min-height: 24px;
+        }
+    </style>
+
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <h1>Лабораторная работа №9: Основы JavaScript</h1>
+
+    <div class="box">
+        <h3>Статус подключения файлов:</h3>
+        <div class="console-output" id="connection-status">Загрузка статуса...</div>
+    </div>
+
+    <div class="box">
+        <h3>Тест окон, условий и циклов (Внешний скрипт)</h3>
+        <p>Кнопки запускают функции из подключенного файла <code>script.js</code></p>
+        <button onclick="runDialogsAndConditions()">Окна + if/else + switch</button>
+        <button onclick="runLoopsAndControl()">Циклы + break + continue</button>
+        
+        <div class="console-output" id="loop-output">Здесь появится результат выполнения циклов...</div>
+    </div>
+
+    <div class="box">
+        <h3>СПОСОБ ВНЕДРЕНИЯ №3: Инлайн-скрипт (в атрибуте события)</h3>
+        <p>Этот код выполняется прямо из тега кнопки при клике:</p>
+        <button onclick="document.getElementById('inline-output').textContent = 'Привет! Это способ №3: инлайн JS прямо в атрибуте onclick!';">
+            Кликни меня
+        </button>
+        <div class="console-output" id="inline-output">Ожидание клика...</div>
+    </div>
+
+    <div class="box">
+        <h3>СПОСОБ ВНЕДРЕНИЯ №4: Внутри протокола javascript: в ссылке</h3>
+        <p>JS код срабатывает при нажатии на ссылку:</p>
+        <a href="javascript:void(0);" onclick="document.getElementById('link-output').textContent = 'Способ №4: Скрипт запущен через протокол обработки события ссылки!';">
+            Запустить скрипт через ссылку
+        </a>
+        <div class="console-output" id="link-output">Ожидание нажатия на ссылку...</div>
+    </div>
+
+    <div class="box">
+        <h3>Тест возврата значения (Способ №2: Внутренний скрипт)</h3>
+        <div class="console-output" id="internal-output"></div>
+    </div>
+
+    <script>
+        // Код встроенного скрипта выводит информацию прямо на экран
+        document.addEventListener("DOMContentLoaded", function() {
+            let internalLog = "Способ №2: Внутренний скрипт успешно загружен и выполнен в конце HTML!\n";
+            
+            function testReturn() {
+                let localVar = "Я локальная переменная";
+                return "Результат функции через оператор RETURN";
+            }
+            
+            internalLog += testReturn();
+            document.getElementById("internal-output").textContent = internalLog;
+        });
+    </script>
+</body>
+</html>

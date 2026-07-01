@@ -1,0 +1,237 @@
+/* --- Базовые сбросы --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    color: #444;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 25px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* ================= МИКРОСЕТКА: ФОРМА ================= */
+.form-section h2 {
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.delivery-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Идеальное выравнивание полей через Grid */
+.form-group {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.form-group.align-start {
+    align-items: flex-start;
+}
+
+.form-group label:first-child {
+    text-align: right;
+    font-size: 13px;
+    color: #333;
+}
+
+input[type="text"], select {
+    width: 100%;
+    max-width: 450px;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.input-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #999;
+    cursor: pointer;
+}
+
+/* Строка телефона */
+.phone-row {
+    display: flex;
+    gap: 10px;
+}
+.phone-code { max-width: 60px !important; }
+.phone-city { max-width: 80px !important; }
+.phone-main { background-color: #fffbbf !important; } /* Желтая подсветка как на скрине */
+
+.phone-or {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* Кнопки */
+.form-buttons {
+    padding-left: 200px; /* Смещаем кнопки в один ряд с инпутами */
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.btn {
+    padding: 8px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-save {
+    background: #ff9900;
+    color: white;
+    border-color: #d48000;
+}
+
+.btn-cancel {
+    background: #f0f0f0;
+    color: #333;
+    box-shadow: inset 0 1px 0 #fff;
+}
+
+
+/* ================= МИКРОСЕТКА: КАРТОЧКА ТОВАРА ================= */
+.product-card {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Две колонки: под фото и под инфу */
+    gap: 25px;
+}
+
+.product-image-block {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e0e0e0;
+    background: #fcfcfc;
+}
+
+.product-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.zoom-btn {
+    background: #eeeeee;
+    border-top: 1px solid #dcdcdc;
+    padding: 8px;
+    font-size: 12px;
+    text-align: left;
+    color: #333;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-title {
+    font-size: 22px;
+    color: #555;
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+.product-code {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.product-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Таблица характеристик */
+.product-specs {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.product-specs tr {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.spec-label {
+    font-weight: bold;
+    color: #333;
+    padding: 8px 10px 8px 0;
+    width: 100px;
+}
+
+.spec-value {
+    color: #555;
+    padding: 8px 0;
+}
+
+/* Адаптив для карточки (чтобы на мелких экранах не сжималось) */
+@media screen and (max-width: 600px) {
+    .product-card {
+        grid-template-columns: 1fr;
+    }
+    .form-group {
+        grid-template-columns: 1fr;
+    }
+    .form-group label:first-child {
+        text-align: left;
+    }
+    .form-buttons {
+        padding-left: 0;
+    }
+}

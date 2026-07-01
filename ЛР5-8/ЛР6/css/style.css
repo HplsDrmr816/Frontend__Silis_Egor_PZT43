@@ -1,0 +1,105 @@
+/* --- Сброс --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* ===== 2. ПРАКТИКА: СВОЙСТВА КОНТЕЙНЕРА ===== */
+.grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    display: grid; /* Включаем Grid вместо Flex */
+    
+    /* Делаем сетку из 12 равных колонок с помощью функции repeat() */
+    grid-template-columns: repeat(12, 1fr); 
+    
+    /* Задаем автоматическую высоту строк */
+    grid-auto-rows: minmax(80px, auto); 
+    
+    /* Расстояние между элементами (замена устаревшим grid-gap) */
+    gap: 15px; 
+    
+    /* Выравнивание элементов внутри ячеек */
+    justify-items: stretch;
+    align-items: stretch;
+
+    /* Визуальная карта нашей сетки */
+    grid-template-areas: 
+        "head head head head head head head head head head head head"
+        "r2-1 r2-1 r2-1 r2-2 r2-2 r2-2 r2-3 r2-3 r2-3 r2-4 r2-4 r2-4"
+        "r3-1 r3-1 r3-1 r3-1 r3-1 r3-1 r2-2 r2-2 r2-2 r2-2 r2-2 r2-2"   /* Ошибка исправлена ниже в коде, здесь просто схема: 6 на 6 */
+        "r4-1 r4-1 r4-1 r4-1 r4-2 r4-2 r4-2 r4-2 r4-3 r4-3 r4-3 r4-3"
+        "foot foot foot foot foot foot foot foot foot foot foot foot";
+}
+
+/* Фикс карты для точного соответствия твоим рядам */
+.grid-container {
+    grid-template-areas: 
+        "head head head head head head head head head head head head"
+        "r2-1 r2-1 r2-1 r2-2 r2-2 r2-2 r2-3 r2-3 r2-3 r2-4 r2-4 r2-4"
+        "r3-1 r3-1 r3-1 r3-1 r3-1 r3-1 r3-2 r3-2 r3-2 r3-2 r3-2 r3-2"
+        "r4-1 r4-1 r4-1 r4-1 r4-2 r4-2 r4-2 r4-2 r4-3 r4-3 r4-3 r4-3"
+        "foot foot foot foot foot foot foot foot foot foot foot foot";
+}
+
+/* ===== Общие стили для всех блоков ===== */
+.block {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 20px;
+    display: flex; /* Для центрирования текста внутри блока оставляем флекс */
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+/* ===== СВОЙСТВА ЭЛЕМЕНТОВ: Привязка к областям (areas) ===== */
+
+/* Ряд 1: Header */
+.header {
+    grid-area: head;
+    background: #2c3e50;
+    color: white;
+    font-size: 20px;
+    padding: 30px 20px;
+}
+
+/* Ряд 2: 4 блока (каждый занимает по 3 колонки из 12) */
+.r2-b1 { grid-area: r2-1; background: #e74c3c; color: white; }
+.r2-b2 { grid-area: r2-2; background: #e67e22; color: white; }
+.r2-b3 { grid-area: r2-3; background: #f1c40f; }
+.r2-b4 { grid-area: r2-4; background: #2ecc71; color: white; }
+
+/* Ряд 3: 2 блока (каждый занимает по 6 колонок из 12) */
+.r3-b1 { grid-area: r3-1; background: #3498db; color: white; }
+.r3-b2 { grid-area: r3-2; background: #9b59b6; color: white; }
+
+/* Ряд 4: 3 блока (каждый занимает по 4 колонки из 12) */
+.r4-b1 { grid-area: r4-1; background: #1abc9c; color: white; }
+.r4-b2 { grid-area: r4-2; background: #34495e; color: white; }
+.r4-b3 { grid-area: r4-3; background: #e74c3c; color: white; }
+
+/* Ряд 5: Footer */
+.footer {
+    grid-area: foot;
+    background: #2c3e50;
+    color: white;
+    font-size: 20px;
+    padding: 30px 20px;
+}

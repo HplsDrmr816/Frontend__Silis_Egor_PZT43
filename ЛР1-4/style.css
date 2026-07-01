@@ -1,0 +1,232 @@
+/* ==========================================================================
+   СПОСОБ ПОДКЛЮЧЕНИЯ №4: Импортирование внешних нестандартных шрифтов Google Fonts
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ==========================================================================
+   СЕЛЕКТОРЫ В CSS (10 обязательных разновидностей)
+   ========================================================================== */
+
+/* 1. Универсальный селектор (*) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Селектор тега (body) */
+body {
+    background-color: #0b0e14; /* 5.2 Цвет фона */
+    color: #e6edf3;
+    font-family: 'Roboto', sans-serif; /* Подключили Roboto */
+    padding: 30px 20px;
+    line-height: 1.6; /* ПОПРАВЛЕНО: Комфортный межстрочный интервал */
+}
+
+/* 3. Селектор класса (.highlight-text) */
+.highlight-text {
+    color: #ff007f; /* Неоново-розовый */
+    font-weight: bold;
+}
+
+/* 4. Селектор идентификатора (#about) */
+#about {
+    border-left: 4px solid #00d4ff;
+    padding-left: 15px;
+    margin: calc(20px + 1vh) 0; /* 4. Вычисляемые единицы (calc) */
+}
+
+/* 5. Дочерний селектор (nav > ul) */
+nav > ul {
+    background: #161b22;
+    padding: 15px 25px;
+    list-style: none;
+    display: flex;
+    justify-content: space-around; /* ПОПРАВЛЕНО: Навигация равномерно распределена по ширине */
+    border-radius: 8px;
+    border: 1px solid #30363d;
+    margin-bottom: 30px;
+}
+
+/* 6. Соседний селектор (h2 + p) — стилизует абзац, идущий сразу за заголовком h2 */
+h2 + p {
+    margin-top: 12px;
+}
+
+/* 7. Селектор атрибута (a[data-type="external"]) */
+a[data-type="external"] {
+    font-style: italic;
+    color: #ffaa00 !important; /* Демонстрация !important в каскаде */
+}
+
+/* 8. Псевдокласс (:hover) — 5.4 Эффекты при наведении */
+nav a {
+    color: #00d4ff;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif; /* Нестандартный шрифт №2 */
+    font-size: 1.1rem; /* 4. Относительные единицы */
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+}
+nav a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 8px #00d4ff, 0 0 15px #00d4ff;
+}
+
+/* 9. Псевдоэлемент (::before) — 5.6 Стилизация списков через кастомный маркер */
+.custom-marker li {
+    list-style: none;
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+}
+.custom-marker li::before {
+    content: "✦"; /* Космическая звездочка вместо стандартной точки */
+    position: absolute;
+    left: 0;
+    color: #00d4ff;
+}
+
+/* 10. Комбинированный селектор по контексту (table thead th) */
+table thead th {
+    background-color: #00d4ff;
+    color: #0b0e14;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   ОФОРМЛЕНИЕ И СТИЛИЗАЦИЯ ЭЛЕМЕНТОВ
+   ========================================================================== */
+
+/* 5.3 Оформление текста */
+header p em {
+    text-decoration: underline line-through; /* Зачеркнутый и подчеркнутый курсив */
+    color: #ffaa00;
+}
+
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 45px; /* 4. Абсолютные единицы */
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+header p {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+section {
+    margin-bottom: 40px; /* Отступы между секциями, чтобы код не слипался */
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #00d4ff;
+}
+
+/* 5.5 Оформление изображений (скругление, тени, бордеры) */
+.image-grid {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+figure {
+    text-align: center;
+}
+
+figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #8b949e;
+}
+
+.rounded-img {
+    width: 320px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 40px 10px 40px 10px; /* Фигурное скругление углов */
+    border: 2px solid #00d4ff; /* Бордер */
+    box-shadow: 0 5px 15px rgba(0, 212, 255, 0.2); /* Неоновая тень */
+    
+    /* 5.9 ТРАНСФОРМАЦИЯ И АНИМАЦИЯ ДЛЯ ВСЕХ КАРТИНОК */
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+}
+
+/* При наведении ЛЮБАЯ картинка плавно приподнимается и начинает ярче светиться */
+.rounded-img:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0, 212, 255, 0.6);
+}
+
+/* 5.7 Стилизация таблиц */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: #11161d;
+}
+th, td {
+    border: 1px solid #30363d;
+    padding: 12px;
+    text-align: center;
+}
+tr:nth-child(even) {
+    background-color: #161b22; /* Зебра-эффект */
+}
+
+/* 5.8 Стилизация полей ввода и кнопок */
+fieldset {
+    border: 2px dashed #00d4ff;
+    border-radius: 8px;
+    padding: 25px;
+    background: #161b22;
+    max-width: 500px;
+    margin: 0 auto;
+}
+legend {
+    padding: 0 10px;
+    color: #00d4ff;
+    font-family: 'Orbitron', sans-serif;
+}
+.form-row {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+input[type="text"], select {
+    background: #0b0e14;
+    border: 1px solid #30363d;
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    width: 100%;
+}
+input[type="text"]:focus {
+    border-color: #00d4ff;
+    outline: none;
+    box-shadow: 0 0 8px #00d4ff;
+}
+
+/* Кнопка отправки */
+.submit-btn {
+    background: linear-gradient(45deg, #00d4ff, #0077ff); /* Градиент */
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    margin-top: 10px;
+    width: 100%;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+.submit-btn:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}

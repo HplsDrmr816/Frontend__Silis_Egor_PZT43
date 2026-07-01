@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Микросетки</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Микросетки и пользовательские формы</h1>
+
+        <div class="card form-section">
+            <h2>Добавить адрес доставки</h2>
+            <form class="delivery-form">
+                
+                <div class="form-group">
+                    <label>Имя получателя:</label>
+                    <input type="text" value="Dmitriy Naumov">
+                </div>
+
+                <div class="form-group">
+                    <label>Страна/Регион:</label>
+                    <select>
+                        <option>Russian Federation</option>
+                        <option>Belarus</option>
+                    </select>
+                </div>
+
+                <div class="form-group align-start">
+                    <label>Улица, дом, квартира:</label>
+                    <div class="input-stack">
+                        <input type="text" value="Gogolya 37-15">
+                        <input type="text">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Край/Область/Регион:</label>
+                    <select>
+                        <option>Moscow</option>
+                        <option>Grodно Region</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Город:</label>
+                    <input type="text" value="Moscow">
+                </div>
+
+                <div class="form-group align-start">
+                    <label>Почтовый индекс:</label>
+                    <div class="input-stack">
+                        <input type="text" value="109117">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> В моём адресе нет почтового кода.
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group align-start">
+                    <label>Мобильный телефон:</label>
+                    <div class="input-stack">
+                        <div class="phone-row">
+                            <input type="text" value="+7" class="phone-code">
+                            <input type="text" value="495" class="phone-city">
+                            <input type="text" value="1234567" class="phone-main">
+                        </div>
+                        <div class="phone-or">
+                            <span>or</span>
+                            <input type="text">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-save">Save</button>
+                    <button type="button" class="btn btn-cancel">Отмена</button>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="card product-card">
+            
+            <div class="product-image-block">
+                <img src="img/image1.png" alt="Полусапожки" class="product-img">
+                <div class="zoom-btn">Увеличительное стекло <span>▶</span></div>
+            </div>
+
+            <div class="product-info">
+                <h3 class="product-title">Полусапожки</h3>
+                <div class="product-code">Код <strong>852.702.034</strong></div>
+                
+                <p class="product-desc">
+                    Полусапожки из гладкой кожи от Jenny – с восхитительным эффектом «пэчворк» и ручной прострочкой. С застёжкой на молнию с внутренней стороны и пряжкой с внешней стороны. Резинки с обеих сторон гарантируют вам ещё больше комфорта. Внутренняя отделка из текстиля, мягкая стелька. Нескользящая полиуретановая подошва. Высота голенища ок. 10 см. Широкий каблук высотой ок. 25 мм. Полнота Н.
+                </p>
+
+                <table class="product-specs">
+                    <tr>
+                        <td class="spec-label">Размеры</td>
+                        <td class="spec-value">4,5, 5, 5,5, 6, 6,5, 7, 7,5, 8</td>
+                    </tr>
+                    <tr>
+                        <td class="spec-label">Цвета</td>
+                        <td class="spec-value">коричневый, черно-бордовый</td>
+                    </tr>
+                    <tr>
+                        <td class="spec-label">Материал</td>
+                        <td class="spec-value">100% гладкая кожа</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

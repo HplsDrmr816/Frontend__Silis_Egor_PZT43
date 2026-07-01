@@ -1,0 +1,132 @@
+/* ===== Общие стили для всех заданий зачёта ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 20px;
+    color: #333;
+    line-height: 1.5;
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+h1 code { font-size: 20px; }
+
+.badge {
+    display: inline-block;
+    background: #3498db;
+    color: #fff;
+    font-size: 13px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+.task {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-left: 4px solid #3498db;
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.task code {
+    background: #eef3f8;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+/* Кнопка */
+.btn {
+    display: inline-block;
+    background: #2ecc71;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    font-size: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn:hover { background: #27ae60; }
+
+/* Поле ввода */
+.field { display: inline-block; margin-right: 10px; font-size: 15px; }
+.field input {
+    padding: 8px;
+    font-size: 15px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    width: 90px;
+}
+
+/* Вывод цикла for */
+.for-output {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    font-size: 14px;
+    word-spacing: 4px;
+}
+
+/* Вывод массива */
+.array-result p,
+.string-result p {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* Заголовок-результат для задания 4 */
+#res {
+    margin-top: 20px;
+    color: #2c3e50;
+    text-align: left;
+}
+
+/* Ссылка "назад" */
+.back { margin-top: 25px; font-size: 13px; }
+.back a { color: #3498db; text-decoration: none; }
+.back a:hover { text-decoration: underline; }
+
+/* ===== Стартовая страница-меню ===== */
+.menu {
+    max-width: 700px;
+    margin: 30px auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 25px 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.menu h1 { text-align: center; margin-bottom: 5px; }
+.menu .subtitle { text-align: center; color: #777; margin-bottom: 25px; font-size: 14px; }
+.menu ol { padding-left: 20px; }
+.menu li { margin-bottom: 12px; font-size: 15px; }
+.menu li a { color: #2c3e50; text-decoration: none; font-weight: bold; }
+.menu li a:hover { color: #3498db; }
+.menu li .pts { color: #888; font-size: 13px; }
+.menu .total {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #ccc;
+    text-align: center;
+    font-weight: bold;
+    color: #2c3e50;
+}
